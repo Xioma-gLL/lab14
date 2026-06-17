@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Geist_Mono } from "next/font/google";
+import { getBaseUrl } from "@/lib/site-data";
 import "./globals.css";
 
 const inter = Inter({
@@ -15,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("http://localhost:3000"),
+  metadataBase: new URL(getBaseUrl()),
   title: {
     default: "Mi Sitio Optimizado",
     template: "%s | Mi Sitio Optimizado",

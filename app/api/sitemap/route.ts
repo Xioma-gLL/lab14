@@ -1,6 +1,9 @@
-import { BASE_URL, getSitemapEntries } from "@/lib/site-data";
+import { getBaseUrl, getSitemapEntries } from "@/lib/site-data";
+
+export const dynamic = "force-dynamic";
 
 export async function GET() {
+  const baseUrl = getBaseUrl();
   const entries = getSitemapEntries();
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -8,7 +11,7 @@ export async function GET() {
 ${entries
   .map(
     (entry) =>
-      `  <url><loc>${BASE_URL}${entry.url}</loc><lastmod>${entry.lastModified}</lastmod></url>`,
+      `  <url><loc>${baseUrl}${entry.url}</loc><lastmod>${entry.lastModified}</lastmod></url>`,
   )
   .join("\n")}
 </urlset>`;

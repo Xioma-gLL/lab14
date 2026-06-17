@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: lab14-web-avanzado
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false

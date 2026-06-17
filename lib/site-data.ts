@@ -1,4 +1,10 @@
-export const BASE_URL = "https://mi-sitio.com";
+export function getBaseUrl() {
+  return (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    process.env.RENDER_EXTERNAL_URL ||
+    "http://localhost:3000"
+  ).replace(/\/$/, "");
+}
 
 export const sitePages = [
   {
