@@ -1,64 +1,71 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import DynamicLargeComponent from "@/components/DynamicLargeComponent";
+import { sitePages } from "@/lib/site-data";
+
+const homePage = sitePages.find((page) => page.path === "/")!;
+
+export const metadata: Metadata = {
+  title: homePage.title,
+  description: homePage.description,
+  keywords: ["Next.js", "SEO", "optimizacion web"],
+  openGraph: {
+    title: homePage.title,
+    description: homePage.description,
+    images: [
+      {
+        url: "/images/seo-image.png",
+        alt: "Vista previa de Mi Sitio Optimizado",
+      },
+    ],
+    type: "website",
+  },
+};
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="min-h-screen bg-zinc-50 font-sans text-zinc-950 dark:bg-black dark:text-zinc-50">
+      <header className="border-b border-zinc-200 bg-white/80 px-6 py-4 backdrop-blur dark:border-zinc-800 dark:bg-black/80">
+        <nav className="mx-auto flex max-w-5xl items-center justify-between gap-6">
+          <Link className="font-semibold tracking-tight" href="/">
+            Mi Sitio Optimizado
+          </Link>
+          <div className="flex items-center gap-5 text-sm font-medium text-zinc-600 dark:text-zinc-400">
+            <Link className="hover:text-zinc-950 dark:hover:text-zinc-50" href="/">
+              Inicio
+            </Link>
+            <Link className="hover:text-zinc-950 dark:hover:text-zinc-50" href="/blog">
+              Blog
+            </Link>
+            <Link
+              className="hover:text-zinc-950 dark:hover:text-zinc-50"
+              href="/contacto"
+            >
+              Contacto
+            </Link>
+          </div>
+        </nav>
+      </header>
+
+      <main className="flex flex-col items-center justify-center gap-6 px-6 py-16 text-center">
+        <div className="flex max-w-2xl flex-col gap-4">
+          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
+            Bienvenido a mi pagina optimizada
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-lg leading-8 text-zinc-600 dark:text-zinc-400">
+            Aprende como mejorar el rendimiento y SEO en Next.js.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        <Image
+          src="/images/seo-image.png"
+          width={800}
+          height={439}
+          alt="Ejemplo de imagen optimizada"
+          priority
+          className="w-full max-w-3xl rounded-lg shadow-lg"
+        />
+        <DynamicLargeComponent />
       </main>
     </div>
   );
